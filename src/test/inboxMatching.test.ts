@@ -54,7 +54,25 @@ describe('candidatos do comprovante', () => {
   });
 });
 
-describe('nome do arquivo "mês - valor - nome"', () => {
+describe('nome do arquivo de comprovante', () => {
+  it('lê o mês antes do igual e remove COMP do início do nome', () => {
+    expect(parseInboxFileName('12= COMP ENERGISA - 150,00.pdf')).toEqual({ month: 12, amount: 150, name: 'ENERGISA' });
+  });
+
+  it('lê o valor após o último separador, preserva hífens no nome e ignora sufixo de cópia', () => {
+    expect(parseInboxFileName('3=COMP ÁGUA - SAAE - 1.234,56 (1).pdf')).toEqual({ month: 3, amount: 1234.56, name: 'ÁGUA - SAAE' });
+  });
+
+  it('aceita o nome enviado pela tela sem o prefixo COMP', () => {
+    expect(parseInboxFileName('12= ENERGISA - 150,00.pdf')).toEqual({ month: 12, amount: 150, name: 'ENERGISA' });
+  });
+
+  it('rejeita mês inválido, valor inválido ou nome vazio no formato com igual', () => {
+    expect(parseInboxFileName('13= COMP ENERGISA - 150,00.pdf')).toBeNull();
+    expect(parseInboxFileName('12= COMP ENERGISA - inválido.pdf')).toBeNull();
+    expect(parseInboxFileName('12= COMP - 150,00.pdf')).toBeNull();
+  });
+
   it('lê mês, valor e nome', () => {
     expect(parseInboxFileName('09 - 1.234,56 - JOAO DA SILVA.pdf')).toEqual({ month: 9, amount: 1234.56, name: 'JOAO DA SILVA' });
     expect(parseInboxFileName('set_150,00_Padaria_Central.jpg')).toEqual({ month: 9, amount: 150, name: 'Padaria Central' });

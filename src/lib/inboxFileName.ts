@@ -1,5 +1,5 @@
-// Nome de arquivo "mês - valor - nome" (ex.: "09 - 1.234,56 - JOAO DA SILVA.pdf").
-// Quando o nome segue esse formato, a caixa de entrada não precisa da IA.
+// Nomes "mês= COMP nome - valor" e "mês - valor - nome".
+// Quando o nome segue um desses formatos, a caixa de entrada não precisa da IA.
 
 export interface InboxFileNameData {
   month: number;
@@ -37,9 +37,23 @@ export function parseBrazilianAmount(token: string): number | null {
   return Number.isFinite(value) && value > 0 ? Math.round(value * 100) / 100 : null;
 }
 
-/** Devolve null quando o nome não segue "mês - valor - nome"; aí a IA lê o arquivo. */
+/** Devolve null quando o nome não segue um dos formatos aceitos; aí a IA lê o arquivo. */
 export function parseInboxFileName(fileName: string): InboxFileNameData | null {
   const base = fileName.replace(/\.[A-Za-z0-9]{1,5}$/, '');
+  const equalsIndex = base.indexOf('=');
+  if (equalsIndex >= 0) {
+    const monthToken = base.slice(0, equalsIndex).trim();
+    const separatorIndex = base.lastIndexOf(' - ');
+    if (!/^\d{1,2}$/.test(monthToken) || separatorIndex <= equalsIndex) return null;
+    const month = parseMonth(monthToken);
+    const amount = parseBrazilianAmount(
+      base.slice(separatorIndex + 3).replace(/(?:\s*\(\d+\))+\s*$/, '').trim(),
+    );
+    const name = base.slice(equalsIndex + 1, separatorIndex)
+      .trim().replace(/^COMP(?:\s+|$)/i, '').replace(/\s+/g, ' ').trim();
+    if (!month || amount === null || !name) return null;
+    return { month, amount, name };
+  }
   const match = base.match(/^\s*([^\s_-]+)\s*[-_]\s*((?:R\$\s*)?[\d.,]+)\s*[-_]\s*(.+?)\s*$/);
   if (!match) return null;
   const month = parseMonth(match[1]);
