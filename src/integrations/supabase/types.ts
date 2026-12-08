@@ -27,6 +27,7 @@ export type Database = {
           transaction_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           created_at?: string
@@ -85,6 +86,7 @@ export type Database = {
           organization_id: string
           source: string
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           balance: number
@@ -133,6 +135,7 @@ export type Database = {
           organization_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           color?: string
           created_at?: string
@@ -179,6 +182,7 @@ export type Database = {
           organization_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           attachment_url?: string | null
@@ -240,6 +244,7 @@ export type Database = {
           id: string
           organization_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           created_by?: string | null
@@ -274,6 +279,7 @@ export type Database = {
           organization_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           code?: string | null
           color?: string
@@ -311,6 +317,7 @@ export type Database = {
           organization_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           code: string
           created_at?: string
@@ -349,11 +356,12 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           categoria_id?: string | null
           created_at?: string
           documento: string
-          documento_digits?: string | null
+          documento_digits?: never
           id?: string
           nome: string
           organization_id?: string | null
@@ -364,7 +372,7 @@ export type Database = {
           categoria_id?: string | null
           created_at?: string
           documento?: string
-          documento_digits?: string | null
+          documento_digits?: never
           id?: string
           nome?: string
           organization_id?: string | null
@@ -410,6 +418,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -498,6 +507,7 @@ export type Database = {
           updated_by: string | null
           year: number
         }
+        ComputedFields: never
         Insert: {
           account_id: string
           aplicado_no_mes?: number
@@ -551,6 +561,7 @@ export type Database = {
           ip: string | null
           success: boolean
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -577,6 +588,7 @@ export type Database = {
           organization_id: string
           year: number
         }
+        ComputedFields: never
         Insert: {
           closed_at?: string
           closed_by: string
@@ -616,6 +628,7 @@ export type Database = {
           updated_by: string | null
           year: number
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -657,6 +670,7 @@ export type Database = {
           owner_id: string
           plan_status: string
         }
+        ComputedFields: never
         Insert: {
           accountant_columns?: Json | null
           accountant_debit_code?: string
@@ -679,6 +693,85 @@ export type Database = {
         }
         Relationships: []
       }
+      pending_attachments: {
+        Row: {
+          candidate_ids: string[] | null
+          created_at: string | null
+          error_message: string | null
+          extracted_amount: number | null
+          extracted_date: string | null
+          extracted_memo: string | null
+          extracted_month: number | null
+          extracted_name: string | null
+          file_hash: string | null
+          file_name: string | null
+          file_path: string
+          id: string
+          mime_type: string | null
+          organization_id: string
+          source: string
+          status: string
+          suggested_transaction_id: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          candidate_ids?: string[] | null
+          created_at?: string | null
+          error_message?: string | null
+          extracted_amount?: number | null
+          extracted_date?: string | null
+          extracted_memo?: string | null
+          extracted_month?: number | null
+          extracted_name?: string | null
+          file_hash?: string | null
+          file_name?: string | null
+          file_path: string
+          id?: string
+          mime_type?: string | null
+          organization_id: string
+          source?: string
+          status?: string
+          suggested_transaction_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          candidate_ids?: string[] | null
+          created_at?: string | null
+          error_message?: string | null
+          extracted_amount?: number | null
+          extracted_date?: string | null
+          extracted_memo?: string | null
+          extracted_month?: number | null
+          extracted_name?: string | null
+          file_hash?: string | null
+          file_name?: string | null
+          file_path?: string
+          id?: string
+          mime_type?: string | null
+          organization_id?: string
+          source?: string
+          status?: string
+          suggested_transaction_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pending_attachments_organization_id_fkey"
+            columns: ["organization_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "pending_attachments_suggested_transaction_id_fkey"
+            columns: ["suggested_transaction_id"]
+            isOneToOne: false
+            referencedRelation: "transactions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string
@@ -687,6 +780,7 @@ export type Database = {
           organization_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -732,6 +826,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           account_id?: string | null
           amount: number
@@ -823,6 +918,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           can_backup?: boolean
           can_clear_all?: boolean
@@ -878,6 +974,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -913,7 +1010,7 @@ export type Database = {
         }
         Returns: undefined
       }
-      get_master_org_id: { Args: never; Returns: string }
+      get_master_org_id: { Args: Record<PropertyKey, never>; Returns: string }
       get_org_member_label: { Args: { _user_id: string }; Returns: string }
       get_user_org_id: { Args: { _user_id: string }; Returns: string }
       get_user_permissions: { Args: { _user_id: string }; Returns: Json }
@@ -931,7 +1028,7 @@ export type Database = {
       }
       is_super_admin: { Args: { _user_id: string }; Returns: boolean }
       list_all_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string

@@ -38,6 +38,7 @@ import InvestmentsTab from '@/components/InvestmentsTab';
 import AccountBalancesSheet from '@/components/AccountBalancesSheet';
 import BankAvailableSummary from '@/components/BankAvailableSummary';
 import MonthClosureControl from '@/components/MonthClosureControl';
+import PendingAttachmentsLink from '@/components/PendingAttachmentsLink';
 import MonthCompositionButton from '@/components/MonthCompositionPanel';
 import { splitMonthCashflow, type CashflowRow } from '@/lib/monthComposition';
 import { fetchInstallments, getInstallmentSummary, Installment } from '@/lib/installmentStore';
@@ -718,6 +719,7 @@ const Index = ({ onOpenAdmin, onOpenOrgSettings }: IndexProps) => {
             {permissions.can_manage_chart_accounts && (
               <ChartAccountsManager chartAccounts={chartAccounts} onChartAccountsChange={fetchChartAccounts} />
             )}
+            {permissions.can_edit_transactions && <PendingAttachmentsLink />}
             {/* Importações & Exportações dropdown */}
             <input ref={ofxInputRef} type="file" accept=".ofx,.qfx" onChange={handleOfxFileChange} className="hidden" />
             <input ref={xlsxInputRef} type="file" accept=".xlsx,.xls" onChange={handleXlsxFileChange} className="hidden" />
@@ -917,6 +919,7 @@ const Index = ({ onOpenAdmin, onOpenOrgSettings }: IndexProps) => {
                   {permissions.can_manage_chart_accounts && (
                     <div className="[&>button]:w-full [&>button]:justify-start"><ChartAccountsManager chartAccounts={chartAccounts} onChartAccountsChange={fetchChartAccounts} /></div>
                   )}
+                  {permissions.can_edit_transactions && <PendingAttachmentsLink className="w-full justify-start" />}
 
                   <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mt-2">Importações e Exportações</p>
                   {permissions.can_import && (

@@ -14,6 +14,7 @@ import LandingPage from "./pages/LandingPage";
 import ResetPassword from "./pages/ResetPassword";
 import AdminPanel from "./pages/AdminPanel";
 import OrgSettings from "./pages/OrgSettings";
+import PendingAttachments from "./pages/PendingAttachments";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -43,7 +44,7 @@ const AppRoutes = () => {
       }
       setSession(session);
       setLoading(false);
-      if (event === 'SIGNED_IN' && session && !isRecovery && window.location.pathname !== '/app') {
+      if (event === 'SIGNED_IN' && session && !isRecovery && !window.location.pathname.startsWith('/app')) {
         navigate('/app');
       }
     });
@@ -96,6 +97,11 @@ const AppRoutes = () => {
               onOpenAdmin={() => setShowAdmin(true)}
               onOpenOrgSettings={() => setShowOrgSettings(true)}
             />
+          </ProtectedRoute>
+        } />
+        <Route path="/app/anexos" element={
+          <ProtectedRoute session={session}>
+            <PendingAttachments />
           </ProtectedRoute>
         } />
         <Route path="*" element={<NotFound />} />

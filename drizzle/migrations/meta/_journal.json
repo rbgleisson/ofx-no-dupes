@@ -43,6 +43,13 @@
       "when": 1795444601593,
       "tag": "0005_month_closure_snapshot",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796755194308,
+      "tag": "0006_create_pending_attachments",
+      "breakpoints": true
     }
   ]
 }
