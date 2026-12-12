@@ -36,6 +36,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { Badge } from '@/components/ui/badge';
+import { formatCurrency } from '@/lib/utils';
 
 export interface OfxImportSummary {
   totalCredits: number;
@@ -284,9 +285,6 @@ const ExcelImportReviewDialog = ({ open, onOpenChange, rows: initialRows, catego
     const val = bulkAccount === '__none__' ? null : bulkAccount;
     setRows(prev => prev.map(r => ({ ...r, account_id: r.account_id || val })));
   };
-
-  const formatCurrency = (v: number) =>
-    new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
 
   const formatDate = (d: string) => {
     const [y, m, day] = d.split('-');
