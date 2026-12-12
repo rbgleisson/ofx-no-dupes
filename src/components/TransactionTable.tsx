@@ -43,7 +43,7 @@ import {
   CommandItem,
   CommandList,
 } from '@/components/ui/command';
-import { cn } from '@/lib/utils';
+import { cn, formatCurrency } from '@/lib/utils';
 
 interface TransactionTableProps {
   transactions: Transaction[];
@@ -331,9 +331,6 @@ const TransactionTable = ({ transactions, categories, accounts, chartAccounts, o
   const total = transactions.reduce((sum, t) => sum + Number(t.amount), 0);
   const credits = transactions.filter(t => Number(t.amount) > 0).reduce((s, t) => s + Number(t.amount), 0);
   const debits = transactions.filter(t => Number(t.amount) < 0).reduce((s, t) => s + Number(t.amount), 0);
-
-  const formatCurrency = (value: number) =>
-    new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 
   const formatDate = (date: string) => {
     const [y, m, d] = date.split('-');

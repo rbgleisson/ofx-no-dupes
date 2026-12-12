@@ -14,6 +14,7 @@ import { ArrowDownLeft, ArrowUpRight, FileText, Paperclip, Calendar, Tag, Wallet
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Button } from '@/components/ui/button';
+import { formatCurrency } from '@/lib/utils';
 
 interface TransactionDetailSheetProps {
   transaction: Transaction | null;
@@ -24,9 +25,6 @@ interface TransactionDetailSheetProps {
   chartAccounts: ChartAccount[];
   onEdit: (tx: Transaction) => void;
 }
-
-const formatCurrency = (value: number) =>
-  new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 
 const formatDate = (date: string) => {
   const [y, m, d] = date.split('-');

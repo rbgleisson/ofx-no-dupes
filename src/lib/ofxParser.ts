@@ -1,3 +1,11 @@
+/**
+ * Leitura de extratos OFX (formatos SGML e XML, conforme o banco).
+ *
+ * Regra central: lançamento parecido NÃO é descartado automaticamente,
+ * porque dois pagamentos idênticos podem ser reais e apagar um deles
+ * distorce o saldo. Só cópias idênticas são removidas; o restante é
+ * marcado para revisão do usuário (campo `review`).
+ */
 export interface OFXTransaction {
   id: string; // generated unique key for dedup
   fitId: string;

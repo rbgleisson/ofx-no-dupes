@@ -1,3 +1,11 @@
+/**
+ * Acesso aos lançamentos financeiros no Supabase.
+ *
+ * A importação (upsertTransactionsByFitId) nunca apaga lançamentos
+ * existentes nem sobrescreve o anexo vinculado: reimportar o mesmo
+ * extrato deve atualizar o que veio do banco preservando o trabalho
+ * manual do usuário (categoria, conta contábil e comprovante).
+ */
 import { supabase } from '@/integrations/supabase/client';
 
 export interface Transaction {
